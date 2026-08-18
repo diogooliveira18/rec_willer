@@ -107,6 +107,33 @@ app.put('/equipes/:id', async (req, res) => {
     }
 })
 
+app.delete('/desenvolvedores/:id', async (req, res) => {
+    const { id } = req.params;
+    try {
+        const deleteUser = await prisma.desenvolvedor.delete({
+            where: { id: Number(id) }
+        });
+        res.status(200).json("desenvolvedor excluido", deleteUser)
+    } catch (error) {
+        res.status(400).json({ error: "Não foi possível excluir" })
+    }
+}
+)
+
+
+app.delete('/equipes/:id', async (req, res) => {
+    const { id } = req.params;
+    try {
+        const deleteUser = await prisma.equipe.delete({
+            where: { id: Number(id) }
+        });
+        res.status(200).json("equipe excluida", deleteUser)
+    } catch (error) {
+        res.status(400).json({ error: "Não foi possível excluir a equipe" })
+    }
+}
+)
+
 
 
 
